@@ -10,7 +10,7 @@ export async function proxy(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${development ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' blob: data: ${imageOrigin}`,
-    "font-src 'self'", `connect-src 'self'${development ? " ws://127.0.0.1:* ws://localhost:*" : ""}`,
+    "font-src 'self'", `connect-src 'self' https://vitals.vercel-insights.com${development ? " ws://127.0.0.1:* ws://localhost:*" : ""}`,
     "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'",
   ].join("; ");
   request.headers.set("Content-Security-Policy", policy);
@@ -38,4 +38,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/((?!api/|_next/|brand/|products/|licenses/|favicon.ico).*)"] };
+export const config = { matcher: ["/((?!api/|_next/|_vercel/|brand/|products/|licenses/|favicon.ico).*)"] };
